@@ -1046,3 +1046,7 @@ body {
 .chat-input { flex-wrap: wrap; align-items: center; }
 .chat-input textarea { order: -1; flex: 1 1 100%; min-height: 2.8rem; }
 .chat-input button[type="submit"] { margin-left: auto; }
+
+/* Library: series */
+.library-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.library-series { margin-top: 6px; }

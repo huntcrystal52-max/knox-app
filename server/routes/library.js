@@ -21,7 +21,7 @@ async function toKnox(body) {
   return { status: r.ok ? 200 : r.status, data };
 }
 
-const ACTIONS = ['state', 'add_file', 'add_text', 'search_classics', 'add_classic', 'remove', 'add_highlights', 'start_reading', 'stop_reading', 'reading_ping'];
+const ACTIONS = ['state', 'add_file', 'add_text', 'search_classics', 'add_classic', 'remove', 'add_highlights', 'start_reading', 'stop_reading', 'reading_ping', 'set_series', 'mark_finished'];
 
 // POST /api/library { action, ... }
 router.post('/', requireLogin, async (req, res) => {

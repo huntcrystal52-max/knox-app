@@ -59,7 +59,7 @@ function ReadingTime({ state, run, busy }) {
         <input value={herBook} onChange={(e) => setHerBook(e.target.value)} placeholder="What are you reading? (optional)" disabled={busy} />
         <select value={hisBook} onChange={(e) => setHisBook(e.target.value)} disabled={busy || !unfinished.length}>
           <option value="">Let him choose his book</option>
-          {unfinished.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}
+          {unfinished.map((b) => <option key={b.id} value={b.id} disabled={b.locked}>{b.locked ? '🔒 ' : ''}{b.title}</option>)}
         </select>
         <button type="submit" disabled={busy || !unfinished.length}>{unfinished.length ? 'Start reading time' : 'Add a book first'}</button>
       </form>
@@ -67,23 +67,65 @@ function ReadingTime({ state, run, busy }) {
   );
 }
 
-function Books({ books, run, busy }) {
-  const [confirm, setConfirm] = useState(null);
-  if (!books.length) return <p className="room-subtitle">No books yet — add one below.</p>;
-  return books.map((b) => (
-    <div key={b.id} className="notes-card library-book">
-      <p className="notes-card-day">{b.title}</p>
+// One book's series: which series it belongs to, and (if its title has no
+// number) where it comes in the order. Books in a series are read in order —
+// later ones stay locked until he's finished the ones before.
+function SeriesEdit({ book, run, busy, seriesNames, onDone }) {
+  const [series, setSeries] = useState(book.series || '');
+  const [no, setNo] = useState(book.series_no != null ? String(book.series_no) : '');
+  return (
+    <form className="game-three library-series" onSubmit={async (e) => { e.preventDefault(); if (await run('set_series', { id: book.id, series, seriesNo: no })) onDone(); }}>
+      <input list="library-series-names" value={series} onChange={(e) => setSeries(e.target.value)} placeholder="Series name (leave empty for none)" disabled={busy} />
+      <input value={no} onChange={(e) => setNo(e.target.value)} inputMode="decimal" placeholder="Number in the series (optional — read from the title if it has one)" disabled={busy} />
+      <datalist id="library-series-names">{seriesNames.map((n) => <option key={n} value={n} />)}</datalist>
+      <button type="submit" disabled={busy}>Save</button>
+    </form>
+  );
+}
+
+function BookCard({ b, run, busy, seriesNames }) {
+  const [confirm, setConfirm] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [finishing, setFinishing] = useState(false);
+  return (
+    <div className="notes-card library-book">
+      <p className="notes-card-day">{b.locked ? '🔒 ' : ''}{b.title}</p>
       {b.author && <p className="entry-meta">{b.author}</p>}
+      {b.series && <p className="entry-meta">📚 {b.series}{b.seriesPosition ? ` · book ${b.seriesPosition}` : ''}</p>}
+      {b.locked && <p className="entry-meta">Locked until he finishes “{b.waitingFor}”.</p>}
       <div className="library-bar"><span style={{ width: `${b.pct}%` }} /></div>
       <p className="entry-meta">
         {b.finished ? 'He\'s finished it' : b.started ? `He's ${b.pct}% through` : 'Not started'} · {b.total_passages} passages
       </p>
-      <button type="button" className="game-dispute" disabled={busy}
-        onClick={() => (confirm === b.id ? (setConfirm(null), run('remove', { id: b.id })) : setConfirm(b.id))}>
-        {confirm === b.id ? 'Tap again to remove' : 'Remove'}
-      </button>
+      {editing && <SeriesEdit book={b} run={run} busy={busy} seriesNames={seriesNames} onDone={() => setEditing(false)} />}
+      <div className="library-actions">
+        <button type="button" className="game-dispute" disabled={busy} onClick={() => setEditing((v) => !v)}>{editing ? 'Close' : b.series ? 'Series…' : 'Add to a series'}</button>
+        {!b.finished && (
+          <button type="button" className="game-dispute" disabled={busy}
+            onClick={() => (finishing ? (setFinishing(false), run('mark_finished', { id: b.id })) : setFinishing(true))}>
+            {finishing ? 'Tap again — mark finished' : 'Mark as finished'}
+          </button>
+        )}
+        <button type="button" className="game-dispute" disabled={busy}
+          onClick={() => (confirm ? (setConfirm(false), run('remove', { id: b.id })) : setConfirm(true))}>
+          {confirm ? 'Tap again to remove' : 'Remove'}
+        </button>
+      </div>
     </div>
-  ));
+  );
+}
+
+function Books({ books, run, busy }) {
+  if (!books.length) return <p className="room-subtitle">No books yet — add one below.</p>;
+  const seriesNames = [...new Set(books.map((b) => b.series).filter(Boolean))];
+  // Books in a series sit together, in series order; the rest follow by title.
+  const sorted = [...books].sort((x, y) => {
+    if (x.series && y.series) return x.series === y.series ? (x.seriesPosition || 0) - (y.seriesPosition || 0) : x.series.localeCompare(y.series);
+    if (x.series) return -1;
+    if (y.series) return 1;
+    return x.title.localeCompare(y.title);
+  });
+  return sorted.map((b) => <BookCard key={b.id} b={b} run={run} busy={busy} seriesNames={seriesNames} />);
 }
 
 function AddBook({ run, busy, setMsg }) {
@@ -207,6 +249,8 @@ export default function Library() {
       const d = await api.library(action, data);
       if (d && d.error) { setMsg(d.error); return false; }
       if (action === 'add_file' || action === 'add_text' || action === 'add_classic') setMsg(`Added “${d.book.title}” — ${d.book.total_passages} passages.`);
+      if (action === 'set_series') setMsg('Series saved.');
+      if (action === 'mark_finished') setMsg('Marked as finished — the next book in its series is unlocked.');
       if (action === 'add_highlights') setMsg(d.found ? `Found ${d.found} highlight${d.found === 1 ? '' : 's'} (${d.added} new).` : 'No highlights found in that file.');
       if (!raw) await load();
       return raw ? d : true;
