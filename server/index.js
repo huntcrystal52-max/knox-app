@@ -25,6 +25,7 @@ import libraryRoutes from './routes/library.js';
 import gifsRoutes from './routes/gifs.js';
 import voiceRoutes from './routes/voice.js';
 import adventRoutes from './routes/advent.js';
+import treeRoutes from './routes/tree.js';
 
 const app = express();
 // Railway sits in front of the app as a proxy. This tells Express to trust its
@@ -92,6 +93,7 @@ app.use('/api/rooms', roomsRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/voice', voiceRoutes);
 app.use('/api/advent', adventRoutes);
+app.use('/api/tree', treeRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/build', buildRoutes);
 app.use('/api/status', statusRoutes);

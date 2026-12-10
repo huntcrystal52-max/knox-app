@@ -18,6 +18,7 @@ import Games from './rooms/Games.jsx';
 import Gifts from './rooms/Gifts.jsx';
 import Library from './rooms/Library.jsx';
 import Advent from './rooms/Advent.jsx';
+import Tree from './rooms/Tree.jsx';
 import IntegrityBanner from './components/IntegrityBanner.jsx';
 
 // New rooms get their own <Route> added here as they're built.
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/gifts" element={<Gifts />} />
           <Route path="/library" element={<Library />} />
           <Route path="/advent" element={<Advent />} />
+          <Route path="/tree" element={<Tree />} />
         </Routes>
       </main>
     </div>
