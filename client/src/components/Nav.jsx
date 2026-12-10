@@ -6,6 +6,7 @@ import { NavLink } from 'react-router-dom';
 export const ROOMS = [
   { path: '/', label: 'Home' },
   { path: '/advent', label: 'Advent 🎄' },
+  { path: '/tree', label: 'Our Tree ✨' },
   { path: '/love-notes', label: 'Love Notes' },
   { path: '/sacred', label: 'Sacred' },
   { path: '/stillness', label: 'Stillness' },
