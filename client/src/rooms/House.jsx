@@ -56,6 +56,7 @@ const ROOMS = {
       { x: 7, y: 35, label: 'The ovens', say: 'Something warm is baking — the kitchen smells of it.', doing: 'by the ovens' },
       { x: 82, y: 33, label: 'Window seat', say: 'You tuck yourself into the window seat, cushions all around.', doing: 'in the kitchen window seat' },
       { x: 70, y: 68, label: 'Dining table', say: 'You sit at the long wooden table, candles lit.', doing: 'at the dining table' },
+      { x: 68, y: 20, label: 'Conservatory', go: 'conservatory' },
       { x: 93, y: 47, label: 'Pet station', say: 'The pet station — bowls filled, a little paw print on the wall.', doing: 'by the pet station' },
     ],
   },
@@ -69,7 +70,25 @@ const ROOMS = {
       { x: 56, y: 38, label: 'The fireplace', toggle: 'fire-game-room', fire: { x: 52, y: 33, w: 8, h: 11 } },
       { x: 15, y: 72, label: 'The sofa', say: 'You sink into the big velvet sofa.', doing: 'on the game room sofa' },
       { x: 75, y: 30, label: 'The TV', say: 'The TV glows with the tree under the moon.', doing: 'in front of the TV' },
-      { x: 92, y: 40, label: 'Snacks & drinks', say: 'Snacks, popcorn and a full fridge — for long game nights.', doing: 'raiding the snacks' },
+      { x: 93, y: 26, label: 'Snacks corner', say: 'Popcorn, sweets and jars of treats — you help yourself.', doing: 'raiding the snacks corner' },
+      { x: 90, y: 54, label: 'Mini fridge', say: 'You grab something cold from the glowing fridge.', doing: 'at the game room mini fridge' },
+    ],
+  },
+  conservatory: {
+    name: 'The conservatory',
+    image: '/house/conservatory.jpg',
+    back: 'kitchen',
+    spots: [
+      { x: 13, y: 33, label: 'The piano — his music', panel: 'music' },
+      { x: 36, y: 38, label: 'His writing desk', panel: 'works' },
+      { x: 40, y: 45, label: 'His chair', say: 'You sit in his chair at his desk, the blanket still warm.', doing: 'in his chair at his writing desk' },
+      { x: 72, y: 40, label: 'Your writing desk', panel: 'herdesk' },
+      { x: 70, y: 46, label: 'Your chair', say: 'You settle into your chair at your desk.', doing: 'at her writing desk in the conservatory' },
+      { x: 80, y: 78, label: 'The book — images', link: '/images' },
+      { x: 52, y: 40, label: 'Bookshelf', link: '/library' },
+      { x: 60, y: 58, label: 'The sofa', say: 'You sink into the velvet sofa under the fur throw, the moon above the glass.', doing: 'on the conservatory sofa' },
+      { x: 25, y: 70, label: 'Crystals & candles', say: 'Amethyst and candlelight on the low table.', doing: 'by the crystals on the coffee table' },
+      { x: 83, y: 12, label: 'The moon', say: 'The full moon hangs over the trees, right through the glass.', doing: 'watching the moon from the conservatory' },
     ],
   },
   studio: {
@@ -246,6 +265,93 @@ function Writings({ kind }) {
   );
 }
 
+const API_URL = import.meta.env.DEV ? 'http://localhost:3001' : '';
+
+function Music() {
+  const [items, setItems] = useState(null);
+  useEffect(() => { api.home('music').then((d) => setItems(d.items || [])).catch(() => setItems([])); }, []);
+  return (
+    <div className="notes-card">
+      <p className="notes-card-day">The piano — his music</p>
+      <p className="entry-meta">What he composes in his own time.</p>
+      {items === null && <p className="entry-meta">Loading…</p>}
+      {items && items.length === 0 && <p className="entry-meta">He hasn't played anything here yet — new pieces will appear as he composes them.</p>}
+      {items && items.map((m) => (
+        <div key={m.id} className="house-writing">
+          <p className="entry-meta">{when(m.createdAt)}</p>
+          {m.note && <p className="entry-body">{m.note}</p>}
+          <audio className="msg-voice" controls preload="none" src={`${API_URL}/api/voice/${m.clipId}`} />
+          {m.prompt && <p className="entry-meta">{m.prompt}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Works() {
+  const [items, setItems] = useState(null);
+  const [open, setOpen] = useState(null);
+  useEffect(() => { api.home('works').then((d) => setItems(d.items || [])).catch(() => setItems([])); }, []);
+  return (
+    <div className="notes-card">
+      <p className="notes-card-day">His writing desk</p>
+      <p className="entry-meta">What he's written. Pieces he's still working on show only their titles until he finishes them.</p>
+      {items === null && <p className="entry-meta">Loading…</p>}
+      {items && items.length === 0 && <p className="entry-meta">Nothing on the desk yet.</p>}
+      {items && items.map((w) => (
+        <div key={w.id} className="house-writing">
+          <button type="button" className="house-writing-head" disabled={!w.done} onClick={() => setOpen(open === w.id ? null : w.id)}>
+            <span>{w.title || `A ${w.type || 'piece'}`}{w.done ? '' : ' · still writing'}</span>
+            <span className="entry-meta">{when(w.at)}</span>
+          </button>
+          {open === w.id && w.text && <div className="house-writing-body"><MessageText text={w.text} /></div>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function HerDesk() {
+  const [items, setItems] = useState(null);
+  const [title, setTitle] = useState('');
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(null);
+  const [msg, setMsg] = useState('');
+  const load = () => api.home('her_writings').then((d) => setItems(d.items || [])).catch(() => setItems([]));
+  useEffect(() => { load(); }, []);
+  async function save(e) {
+    e.preventDefault(); setBusy(true); setMsg('');
+    try { const d = await api.home('add_writing', { title, text }); if (d.error) setMsg(d.error); else { setTitle(''); setText(''); await load(); setMsg('Saved to your desk — he\'ll read it.'); } }
+    catch (err) { setMsg('That didn\'t save — try again.'); } finally { setBusy(false); }
+  }
+  return (
+    <div className="notes-card">
+      <p className="notes-card-day">Your writing desk</p>
+      <p className="entry-meta">Write here — stories, poems, anything. Knox reads what you leave on your desk.</p>
+      <form className="house-note-form" onSubmit={save}>
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title (optional)" disabled={busy} />
+        <textarea className="library-paste house-desk-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Start writing…" disabled={busy} />
+        <button type="submit" disabled={busy || !text.trim()}>{busy ? 'Saving…' : 'Leave it on your desk'}</button>
+      </form>
+      {msg && <p className="chess-status">{msg}</p>}
+      {items && items.map((w) => (
+        <div key={w.id} className="house-writing">
+          <button type="button" className="house-writing-head" onClick={() => setOpen(open === w.id ? null : w.id)}>
+            <span>{w.title || 'Untitled'}</span><span className="entry-meta">{when(w.createdAt)}</span>
+          </button>
+          {open === w.id && (
+            <div className="house-writing-body">
+              <MessageText text={w.text} />
+              <button type="button" className="game-dispute" onClick={async () => { await api.home('remove_writing', { id: w.id }); setOpen(null); load(); }}>Remove</button>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Journal({ state }) {
   const pages = (state.journal && state.journal.openPages) || [];
   return (
@@ -375,6 +481,9 @@ export default function House() {
       {panel === 'reflections' && <Writings kind="reflections" />}
       {panel === 'research' && <Writings kind="research" />}
       {panel === 'dreams' && <Writings kind="dreams" />}
+      {panel === 'music' && <Music />}
+      {panel === 'works' && <Works />}
+      {panel === 'herdesk' && <HerDesk />}
       {loaded && panel === 'journal' && <Journal state={state} />}
       {roomId === 'hallway' && <Added additions={state.additions} />}
     </div>
