@@ -98,7 +98,7 @@ const ROOMS = {
       { x: 47, y: 34, label: 'Bathroom', go: 'bathroom', door: { x: 45, y: 20, w: 3.5, h: 28 } },
       { x: 42.5, y: 34, label: 'Meditation room', go: 'meditation', door: { x: 41, y: 21, w: 3.5, h: 26 } },
       { x: 8.5, y: 33, label: 'Guest room', go: 'guest-room-1', door: { x: 6.5, y: 15, w: 4, h: 35 } },
-      { x: 25, y: 34, label: 'Second guest room', go: 'guest-room-2' },
+      { x: 13, y: 28, label: 'Second guest room', go: 'guest-room-2', door: { x: 11.5, y: 18, w: 2.5, h: 22 } },
       { x: 30, y: 72, label: 'Downstairs', go: 'hallway' },
     ],
   },
