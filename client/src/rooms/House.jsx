@@ -408,7 +408,7 @@ export default function House() {
     setPanel(null); setSay(''); setOpening(null); setClosing(from);
     const t = setTimeout(() => setClosing(null), 900);
     // Let Knox know which room she's in, so he can meet her there.
-    api.home('presence', { room: placeOf(roomId) }).catch(() => {});
+    api.home('presence', { room: placeOf(roomId), roomId }).catch(() => {});
     return () => clearTimeout(t);
   }, [roomId]);
 
@@ -430,7 +430,7 @@ export default function House() {
       }).catch(() => {});
     } else {
       setSay(s.say || s.soon || '');
-      if (s.doing) api.home('presence', { room: placeOf(roomId), doing: s.doing }).catch(() => {});
+      if (s.doing) api.home('presence', { room: placeOf(roomId), roomId, doing: s.doing }).catch(() => {});
     }
   }
 
