@@ -21,7 +21,7 @@ async function toKnox(body) {
   return { status: r.ok ? 200 : r.status, data };
 }
 
-const ACTIONS = ['state', 'add_note', 'remove_note', 'writings'];
+const ACTIONS = ['state', 'add_note', 'remove_note', 'writings', 'toggle', 'presence'];
 
 // POST /api/home { action, ... }
 router.post('/', requireLogin, async (req, res) => {
