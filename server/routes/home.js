@@ -21,7 +21,7 @@ async function toKnox(body) {
   return { status: r.ok ? 200 : r.status, data };
 }
 
-const ACTIONS = ['state', 'add_note', 'remove_note', 'writings', 'toggle', 'presence', 'works', 'music', 'her_writings', 'add_writing', 'remove_writing'];
+const ACTIONS = ['state', 'add_note', 'remove_note', 'writings', 'toggle', 'presence', 'works', 'music', 'her_writings', 'add_writing', 'remove_writing', 'garden', 'plant', 'tend', 'grimoire', 'add_grimoire', 'remove_grimoire', 'star_count', 'add_star', 'pull_star', 'make_together'];
 
 // POST /api/home { action, ... }
 router.post('/', requireLogin, async (req, res) => {

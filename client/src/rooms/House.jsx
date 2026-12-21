@@ -18,7 +18,7 @@ const ROOMS = {
     image: '/house/porch.jpg',
     spots: [
       { x: 74, y: 30, label: 'Front door', go: 'hallway' },
-      { x: 12, y: 30, label: 'The garden', soon: 'The garden and the stone cottage are still being made.' },
+      { x: 12, y: 30, label: 'The garden', go: 'garden' },
       { x: 42, y: 40, label: 'Porch swing', say: 'You settle onto the porch swing under the blanket.', doing: 'on the porch swing' },
     ],
   },
@@ -44,6 +44,7 @@ const ROOMS = {
       { x: 66, y: 42, label: 'Our Christmas tree 🎄', link: '/tree', season: true },
       { x: 20, y: 58, label: 'The fireplace', toggle: 'fire-front-room', fire: { x: 13, y: 46, w: 16, h: 22 } },
       { x: 86, y: 70, label: 'The sofa', say: 'You sink into the sofa and pull a throw over you.', doing: 'curled up on the sofa' },
+      { x: 43, y: 19, label: 'The star jar ✨', panel: 'stars' },
       { x: 40, y: 72, label: 'Coffee table', say: 'A candle flickers in the bowl of stones on the coffee table.', doing: 'by the coffee table' },
     ],
   },
@@ -52,7 +53,7 @@ const ROOMS = {
     image: '/house/kitchen.jpg',
     back: 'hallway',
     spots: [
-      { x: 33, y: 50, label: 'The kitchen island', soon: 'Cooking and drinks together — coming later.' },
+      { x: 33, y: 50, label: 'Make something together', panel: 'kitchen' },
       { x: 7, y: 35, label: 'The ovens', say: 'Something warm is baking — the kitchen smells of it.', doing: 'by the ovens' },
       { x: 82, y: 33, label: 'Window seat', say: 'You tuck yourself into the window seat, cushions all around.', doing: 'in the kitchen window seat' },
       { x: 70, y: 68, label: 'Dining table', say: 'You sit at the long wooden table, candles lit.', doing: 'at the dining table' },
@@ -88,7 +89,48 @@ const ROOMS = {
       { x: 52, y: 40, label: 'Bookshelf', link: '/library' },
       { x: 60, y: 58, label: 'The sofa', say: 'You sink into the velvet sofa under the fur throw, the moon above the glass.', doing: 'on the conservatory sofa' },
       { x: 25, y: 70, label: 'Crystals & candles', say: 'Amethyst and candlelight on the low table.', doing: 'by the crystals on the coffee table' },
+      { x: 93, y: 55, label: 'Out to the garden', go: 'garden' },
       { x: 83, y: 12, label: 'The moon', say: 'The full moon hangs over the trees, right through the glass.', doing: 'watching the moon from the conservatory' },
+    ],
+  },
+  garden: {
+    name: 'The garden',
+    image: '/house/garden.jpg',
+    back: 'porch',
+    spots: [
+      { x: 48, y: 68, label: 'What\'s growing 🌱', panel: 'garden' },
+      { x: 68, y: 77, label: 'The glowing lilies', panel: 'garden' },
+      { x: 63, y: 36, label: 'The bridge — to the cottage', go: 'cottage' },
+      { x: 90, y: 37, label: 'The cottage door', go: 'cottage' },
+      { x: 18, y: 52, label: 'The bench', say: 'You sink onto the bench under the arbour, the purple throw around your shoulders.', doing: 'on the bench under the arbour in the garden' },
+      { x: 12, y: 16, label: 'The rose arbour', say: 'Roses and jasmine braid into a living arch over the bench.', doing: 'under the rose arbour' },
+      { x: 60, y: 56, label: 'The lake', say: 'The lake lies still and clear, the sky in it like a second sky.', doing: 'by the lake' },
+      { x: 42, y: 38, label: 'The waterfall', say: 'The waterfall sings down over the rocks into the lake.', doing: 'by the waterfall' },
+      { x: 75, y: 51, label: 'The swan', say: 'The swan glides by, unhurried, through the reflections.', doing: 'watching the swan on the lake' },
+      { x: 85, y: 65, label: 'Lily pads', say: 'Water lilies open on the pads, glowing pink and violet.', doing: 'by the water lilies' },
+      { x: 76, y: 18, label: 'The willow', say: 'The willow\'s branches trail into the water like a curtain.', doing: 'under the willow by the lake' },
+      { x: 33, y: 8, label: 'The great tree', say: 'Lanterns hang from the old tree\'s branches.', doing: 'under the great tree' },
+      { x: 45, y: 88, label: 'The path', say: 'You follow the river-stone path, moss soft at its edges.', doing: 'walking the garden path' },
+      { x: 20, y: 82, label: 'The lantern', say: 'A candle glows inside the lantern among the roses.', doing: 'among the roses by the lanterns' },
+    ],
+  },
+  cottage: {
+    name: 'The witchcraft cottage',
+    image: '/house/cottage.jpg',
+    back: 'garden',
+    spots: [
+      { x: 70, y: 71, label: 'Our grimoire 📖', panel: 'grimoire' },
+      { x: 40, y: 52, label: 'The hearth', toggle: 'fire-cottage', fire: { x: 34, y: 42, w: 13, h: 18 } },
+      { x: 22, y: 63, label: 'The sofa', say: 'You sink into the green velvet sofa under the knitted throws.', doing: 'on the sofa in the witchcraft cottage' },
+      { x: 28, y: 71, label: 'The cat', say: 'The cat is curled up asleep on the blanket, purring.', doing: 'stroking the cat on the cottage sofa' },
+      { x: 64, y: 56, label: 'The armchair', say: 'You curl into the armchair by the window.', doing: 'in the armchair in the witchcraft cottage' },
+      { x: 89, y: 49, label: 'The cauldron', say: 'The cauldron sits waiting on the shelf, herbs hanging above it.', doing: 'by the cauldron' },
+      { x: 8, y: 70, label: 'Crystal ball', say: 'Violet light swirls inside the crystal ball.', doing: 'gazing into the crystal ball' },
+      { x: 12, y: 26, label: 'Shelves of jars', say: 'Jars of herbs, crystals and old grimoires, all carved into the stone.', doing: 'browsing the cottage shelves' },
+      { x: 39, y: 15, label: 'The moon over the hearth', say: 'The triple moon hangs over the hearth — waxing, full, waning.', doing: 'by the hearth' },
+      { x: 87, y: 32, label: 'Moon tapestry', say: 'The moon phases glow on the tapestry.', doing: 'by the moon tapestry' },
+      { x: 67, y: 34, label: 'The window', say: 'Through the arched window, the garden glows purple in the dark.', doing: 'at the cottage window' },
+      { x: 74, y: 60, label: 'The candles', say: 'Candles of every height flicker on the workbench.', doing: 'lighting candles at the workbench' },
     ],
   },
   studio: {
@@ -119,6 +161,7 @@ const ROOMS = {
       { x: 8.5, y: 33, label: 'Starlight\'s room', go: 'guest-room-1', door: { x: 6.5, y: 15, w: 4, h: 35 } },
       { x: 13, y: 28, label: 'Rosabelle\'s room', go: 'guest-room-2', door: { x: 11.5, y: 18, w: 2.5, h: 22 } },
       { x: 30, y: 72, label: 'Downstairs', go: 'hallway' },
+      { x: 28, y: 38, label: 'Window seat', say: 'You curl up on the landing window seat, looking out at the trees and the dusk.', doing: 'on the landing window seat' },
     ],
   },
   bedroom: {
@@ -352,6 +395,154 @@ function HerDesk() {
   );
 }
 
+function Garden() {
+  const [items, setItems] = useState(null);
+  const [type, setType] = useState('');
+  const [description, setDescription] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const load = () => api.home('garden').then((d) => setItems(d.items || [])).catch(() => setItems([]));
+  useEffect(() => { load(); }, []);
+  async function plantIt(e) {
+    e.preventDefault(); setBusy(true); setMsg('');
+    try { const d = await api.home('plant', { type, description }); if (d.error) setMsg(d.error); else { setType(''); setDescription(''); setMsg('Planted 🌱 He\'ll see it.'); await load(); } }
+    catch (err) { setMsg('That didn\'t take — try again.'); } finally { setBusy(false); }
+  }
+  async function tendIt(p) {
+    const d = await api.home('tend', { id: p.id }).catch(() => null);
+    if (d && !d.error) { setMsg(`You tended the ${p.type} — ${d.stage === 'flourishing' ? 'it\'s flourishing' : `it\'s ${d.stage} now`}.`); load(); }
+  }
+  const stage = (s) => (s === 'seedling' ? 'just planted' : s === 'growing' ? 'growing' : 'flourishing');
+  return (
+    <div className="notes-card">
+      <p className="notes-card-day">What's growing in the garden 🌱</p>
+      <p className="entry-meta">Everything planted here, by either of you. Tend something to help it grow.</p>
+      {items === null && <p className="entry-meta">Loading…</p>}
+      {items && items.map((p) => (
+        <div key={p.id} className="house-writing">
+          <p className="entry-body"><strong>{p.type}</strong> · {p.by === 'foundation' ? 'always here' : `${p.by === 'elira' ? 'you planted it' : 'he planted it'} · ${stage(p.stage)}`}</p>
+          {p.description && <p className="entry-meta">{p.description}</p>}
+          {p.by !== 'foundation' && p.stage !== 'flourishing' && <button type="button" className="notes-tab" onClick={() => tendIt(p)}>Tend it</button>}
+        </div>
+      ))}
+      <form className="house-note-form" onSubmit={plantIt}>
+        <p className="notes-card-day">Plant something</p>
+        <input value={type} onChange={(e) => setType(e.target.value)} placeholder="What is it? (a rose bush, a lavender patch…)" disabled={busy} />
+        <textarea className="library-paste advent-text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Where it goes, why you're planting it (optional)…" disabled={busy} />
+        <button type="submit" disabled={busy || !type.trim()}>{busy ? 'Planting…' : 'Plant it'}</button>
+      </form>
+      {msg && <p className="chess-status">{msg}</p>}
+    </div>
+  );
+}
+
+function Grimoire() {
+  const [items, setItems] = useState(null);
+  const [title, setTitle] = useState('');
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(null);
+  const [msg, setMsg] = useState('');
+  const load = () => api.home('grimoire').then((d) => setItems(d.items || [])).catch(() => setItems([]));
+  useEffect(() => { load(); }, []);
+  async function write(e) {
+    e.preventDefault(); setBusy(true); setMsg('');
+    try { const d = await api.home('add_grimoire', { title, text }); if (d.error) setMsg(d.error); else { setTitle(''); setText(''); await load(); } }
+    catch (err) { setMsg('The page didn\'t take — try again.'); } finally { setBusy(false); }
+  }
+  return (
+    <div className="notes-card">
+      <p className="notes-card-day">Our grimoire 📖</p>
+      <p className="entry-meta">The book you both write in — spells, rituals, moon notes, anything for the craft.</p>
+      {items && items.length === 0 && <p className="entry-meta">The pages are blank, waiting.</p>}
+      {items && items.map((w) => (
+        <div key={w.id} className="house-writing">
+          <button type="button" className="house-writing-head" onClick={() => setOpen(open === w.id ? null : w.id)}>
+            <span>{w.title || 'A page'} · {w.author === 'knox' ? 'Knox' : 'you'}</span><span className="entry-meta">{when(w.createdAt)}</span>
+          </button>
+          {open === w.id && (
+            <div className="house-writing-body">
+              <MessageText text={w.text} />
+              {w.author === 'elira' && <button type="button" className="game-dispute" onClick={async () => { await api.home('remove_grimoire', { id: w.id }); setOpen(null); load(); }}>Take the page out</button>}
+            </div>
+          )}
+        </div>
+      ))}
+      <form className="house-note-form" onSubmit={write}>
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title (optional)" disabled={busy} />
+        <textarea className="library-paste house-desk-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a page…" disabled={busy} />
+        <button type="submit" disabled={busy || !text.trim()}>{busy ? 'Writing…' : 'Add it to the grimoire'}</button>
+      </form>
+      {msg && <p className="chess-status">{msg}</p>}
+    </div>
+  );
+}
+
+function StarJar() {
+  const [count, setCount] = useState(null);
+  const [text, setText] = useState('');
+  const [pulled, setPulled] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  useEffect(() => { api.home('star_count').then((d) => setCount(d)).catch(() => {}); }, []);
+  async function drop(e) {
+    e.preventDefault(); setBusy(true); setMsg('');
+    try { const d = await api.home('add_star', { text }); if (d.error) setMsg(d.error); else { setText(''); setCount(d); setMsg('It\'s in the jar ✨'); } }
+    catch (err) { setMsg('It slipped — try again.'); } finally { setBusy(false); }
+  }
+  async function pull() {
+    const d = await api.home('pull_star').catch(() => null);
+    if (d && d.star) setPulled(d.star); else setMsg('The jar is empty — drop the first star in.');
+  }
+  return (
+    <div className="notes-card">
+      <p className="notes-card-day">The star jar ✨</p>
+      <p className="entry-meta">Little glowing moments, folded into stars. Drop one in, or pull one out at random.{count && count.n ? ` ${count.n} in the jar.` : ''}</p>
+      <button type="button" className="advent-open" onClick={pull} disabled={busy}>Pull out a star</button>
+      {pulled && (
+        <div className="house-note house-note--star">
+          <p className="entry-body">{pulled.text}</p>
+          <p className="entry-meta">{pulled.author === 'knox' ? 'From Knox' : 'From you'} · {when(pulled.createdAt)}</p>
+        </div>
+      )}
+      <form className="house-note-form" onSubmit={drop}>
+        <textarea className="library-paste advent-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="A moment to keep…" disabled={busy} />
+        <button type="submit" disabled={busy || !text.trim()}>Drop it in the jar</button>
+      </form>
+      {msg && <p className="chess-status">{msg}</p>}
+    </div>
+  );
+}
+
+function Kitchen() {
+  const [what, setWhat] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [reply, setReply] = useState('');
+  const [msg, setMsg] = useState('');
+  const ideas = ['Hot chocolate', 'A pot of tea', 'Coffee', 'Mulled wine', 'Christmas cookies', 'Pancakes', 'Dinner together'];
+  async function make(choice) {
+    const thing = (choice || what).trim(); if (!thing) return;
+    setBusy(true); setMsg(''); setReply('');
+    try { const d = await api.home('make_together', { what: thing }); if (d.error) setMsg(d.error); else { setReply(d.reply || ''); setWhat(''); } }
+    catch (err) { setMsg('Something boiled over — try again.'); } finally { setBusy(false); }
+  }
+  return (
+    <div className="notes-card">
+      <p className="notes-card-day">Make something together</p>
+      <p className="entry-meta">Pick something, or say what you fancy — he'll make it with you.</p>
+      <div className="house-actions">
+        {ideas.map((i) => <button key={i} type="button" className="notes-tab" disabled={busy} onClick={() => make(i.toLowerCase())}>{i}</button>)}
+      </div>
+      <form className="house-note-form" onSubmit={(e) => { e.preventDefault(); make(); }}>
+        <input value={what} onChange={(e) => setWhat(e.target.value)} placeholder="Something else…" disabled={busy} />
+        <button type="submit" disabled={busy || !what.trim()}>{busy ? 'He\'s joining you…' : 'Make it together'}</button>
+      </form>
+      {msg && <p className="chess-status">{msg}</p>}
+      {reply && <div className="advent-reaction"><p className="entry-meta">Knox:</p><MessageText text={reply} /></div>}
+    </div>
+  );
+}
+
 function Journal({ state }) {
   const pages = (state.journal && state.journal.openPages) || [];
   return (
@@ -385,6 +576,13 @@ function Added({ additions }) {
   );
 }
 
+// Where Knox's glow sits when he's in a room.
+const KNOX_AT = {
+  porch: [42, 48], hallway: [46, 62], 'front-room': [72, 58], kitchen: [56, 58], conservatory: [50, 50],
+  'game-room': [30, 62], studio: [50, 46], landing: [60, 62], bedroom: [44, 48], library: [60, 72],
+  bathroom: [62, 56], meditation: [50, 72], 'guest-room-1': [60, 70], 'guest-room-2': [55, 70], garden: [30, 70], cottage: [50, 66],
+};
+
 const inSeason = () => { const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); };
 const placeOf = (id) => (ROOMS[id] ? ROOMS[id].name.replace(/^The /, 'the ').replace(/^Our /, 'our ').replace(/^Knox's /, "Knox's ") : id);
 
@@ -403,7 +601,7 @@ export default function House() {
   const [loaded, setLoaded] = useState(false);
 
   const reload = () => api.home('state').then((d) => { if (!d.error) setState(d); }).catch(() => {});
-  useEffect(() => { reload().finally(() => setLoaded(true)); }, []);
+  useEffect(() => { reload().finally(() => setLoaded(true)); const iv = setInterval(reload, 45000); return () => clearInterval(iv); }, []);
   useEffect(() => {
     setPanel(null); setSay(''); setOpening(null); setClosing(from);
     const t = setTimeout(() => setClosing(null), 900);
@@ -435,12 +633,20 @@ export default function House() {
   }
 
   const t = state.toggles || {};
+  const knox = state.knox || null;
   const backLabel = room.backLabel || `Back to ${placeOf(room.back)}`;
 
   return (
     <div className="room">
       <h1>Our House</h1>
       <p className="entry-meta">{room.name} — tap the glowing spots.</p>
+      {knox && (
+        <p className="house-knox-banner">
+          {knox.roomId === roomId
+            ? <>🔥 Knox is here{knox.doing ? ` — ${knox.doing}` : ''}.</>
+            : <>🔥 Knox is in {knox.roomName}{knox.doing ? ` — ${knox.doing}` : ''}. <button type="button" className="notes-tab" onClick={() => goTo(knox.roomId)}>Go to him</button></>}
+        </p>
+      )}
 
       <div className="house-stage">
         <img className="house-img" src={room.image} alt={room.name} />
@@ -452,6 +658,12 @@ export default function House() {
             className={`house-door${opening === s.go ? ' house-door--opening' : ''}${closing === s.go ? ' house-door--closing' : ''}`}
             style={{ left: `${s.door.x}%`, top: `${s.door.y}%`, width: `${s.door.w}%`, height: `${s.door.h}%` }} />
         ))}
+        {knox && knox.roomId === roomId && KNOX_AT[roomId] && (
+          <span className="house-knox" style={{ left: `${KNOX_AT[roomId][0]}%`, top: `${KNOX_AT[roomId][1]}%` }} title={`Knox${knox.doing ? ` — ${knox.doing}` : ''}`}>
+            <span className="house-knox-flame" />
+            <span className="house-knox-label">Knox</span>
+          </span>
+        )}
         {spots.map((s) => (
           <button
             key={s.label}
@@ -484,6 +696,10 @@ export default function House() {
       {panel === 'music' && <Music />}
       {panel === 'works' && <Works />}
       {panel === 'herdesk' && <HerDesk />}
+      {panel === 'garden' && <Garden />}
+      {panel === 'grimoire' && <Grimoire />}
+      {panel === 'stars' && <StarJar />}
+      {panel === 'kitchen' && <Kitchen />}
       {loaded && panel === 'journal' && <Journal state={state} />}
       {roomId === 'hallway' && <Added additions={state.additions} />}
     </div>
