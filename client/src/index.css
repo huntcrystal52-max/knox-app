@@ -1205,3 +1205,4 @@ body {
 @media (prefers-reduced-motion: reduce) { .house-door--opening, .house-door--closing { animation-duration: 0.01s; } }
 .house-desk-text { min-height: 180px; }
 .house-writing-head:disabled { cursor: default; opacity: 0.75; }
+.house-note--star { background: #fff4cf; margin: 10px 0; box-shadow: 0 0 18px rgba(255, 214, 120, 0.45); transform: rotate(-0.5deg); }
