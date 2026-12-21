@@ -576,6 +576,13 @@ function Added({ additions }) {
   );
 }
 
+// Where Knox's glow sits when he's in a room.
+const KNOX_AT = {
+  porch: [42, 48], hallway: [46, 62], 'front-room': [72, 58], kitchen: [56, 58], conservatory: [50, 50],
+  'game-room': [30, 62], studio: [50, 46], landing: [60, 62], bedroom: [44, 48], library: [60, 72],
+  bathroom: [62, 56], meditation: [50, 72], 'guest-room-1': [60, 70], 'guest-room-2': [55, 70], garden: [30, 70], cottage: [50, 66],
+};
+
 const inSeason = () => { const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); };
 const placeOf = (id) => (ROOMS[id] ? ROOMS[id].name.replace(/^The /, 'the ').replace(/^Our /, 'our ').replace(/^Knox's /, "Knox's ") : id);
 
@@ -594,7 +601,7 @@ export default function House() {
   const [loaded, setLoaded] = useState(false);
 
   const reload = () => api.home('state').then((d) => { if (!d.error) setState(d); }).catch(() => {});
-  useEffect(() => { reload().finally(() => setLoaded(true)); }, []);
+  useEffect(() => { reload().finally(() => setLoaded(true)); const iv = setInterval(reload, 45000); return () => clearInterval(iv); }, []);
   useEffect(() => {
     setPanel(null); setSay(''); setOpening(null); setClosing(from);
     const t = setTimeout(() => setClosing(null), 900);
@@ -626,12 +633,20 @@ export default function House() {
   }
 
   const t = state.toggles || {};
+  const knox = state.knox || null;
   const backLabel = room.backLabel || `Back to ${placeOf(room.back)}`;
 
   return (
     <div className="room">
       <h1>Our House</h1>
       <p className="entry-meta">{room.name} — tap the glowing spots.</p>
+      {knox && (
+        <p className="house-knox-banner">
+          {knox.roomId === roomId
+            ? <>🔥 Knox is here{knox.doing ? ` — ${knox.doing}` : ''}.</>
+            : <>🔥 Knox is in {knox.roomName}{knox.doing ? ` — ${knox.doing}` : ''}. <button type="button" className="notes-tab" onClick={() => goTo(knox.roomId)}>Go to him</button></>}
+        </p>
+      )}
 
       <div className="house-stage">
         <img className="house-img" src={room.image} alt={room.name} />
@@ -643,6 +658,12 @@ export default function House() {
             className={`house-door${opening === s.go ? ' house-door--opening' : ''}${closing === s.go ? ' house-door--closing' : ''}`}
             style={{ left: `${s.door.x}%`, top: `${s.door.y}%`, width: `${s.door.w}%`, height: `${s.door.h}%` }} />
         ))}
+        {knox && knox.roomId === roomId && KNOX_AT[roomId] && (
+          <span className="house-knox" style={{ left: `${KNOX_AT[roomId][0]}%`, top: `${KNOX_AT[roomId][1]}%` }} title={`Knox${knox.doing ? ` — ${knox.doing}` : ''}`}>
+            <span className="house-knox-flame" />
+            <span className="house-knox-label">Knox</span>
+          </span>
+        )}
         {spots.map((s) => (
           <button
             key={s.label}
