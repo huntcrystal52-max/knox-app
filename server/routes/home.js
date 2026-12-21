@@ -21,12 +21,15 @@ async function toKnox(body) {
   return { status: r.ok ? 200 : r.status, data };
 }
 
-const ACTIONS = ['state', 'add_note', 'remove_note', 'writings'];
+const ACTIONS = ['state', 'add_note', 'remove_note', 'writings', 'toggle', 'presence', 'works', 'music', 'her_writings', 'add_writing', 'remove_writing'];
 
 // POST /api/home { action, ... }
 router.post('/', requireLogin, async (req, res) => {
-  const body = req.body || {};
+  const body = { ...(req.body || {}) };
   if (!ACTIONS.includes(body.action)) return res.status(400).json({ error: 'Unknown house action.' });
+  // The app's own address, so Knox can look at the room pictures it serves.
+  const host = req.get('x-forwarded-host') || req.get('host');
+  if (body.action === 'state' && host) body.origin = `https://${host}`;
   try {
     const { status, data } = await toKnox(body);
     res.status(status).json(data);

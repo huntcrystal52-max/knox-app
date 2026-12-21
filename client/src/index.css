@@ -1181,3 +1181,27 @@ body {
 .house-added summary { cursor: pointer; }
 .house-spot--right { align-items: flex-end; transform: translate(calc(-100% + 22px), -50%); }
 .house-spot--left { align-items: flex-start; transform: translate(-22px, -50%); }
+/* doors that swing open on the landing, fires that can be put out */
+.house-door {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 214, 140, 0.95), rgba(255, 170, 80, 0.55) 60%, rgba(40, 20, 10, 0.2));
+  box-shadow: 0 0 24px 6px rgba(255, 190, 100, 0.55);
+  transform-origin: left center;
+}
+.house-door--opening { animation: house-door-open 0.65s ease-out forwards; }
+.house-door--closing { animation: house-door-close 0.9s ease-in forwards; }
+@keyframes house-door-open { 0% { opacity: 0; transform: scaleX(0.15); } 100% { opacity: 1; transform: scaleX(1); } }
+@keyframes house-door-close { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0.1); } }
+.house-fire-out {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 40% 40% 8% 8%;
+  background: radial-gradient(ellipse at 50% 70%, rgba(60, 25, 10, 0.55), rgba(15, 8, 6, 0.93) 65%);
+  box-shadow: inset 0 -6px 10px rgba(255, 90, 30, 0.35);
+}
+@media (prefers-reduced-motion: reduce) { .house-door--opening, .house-door--closing { animation-duration: 0.01s; } }
+.house-desk-text { min-height: 180px; }
+.house-writing-head:disabled { cursor: default; opacity: 0.75; }
