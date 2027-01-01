@@ -26,6 +26,7 @@ import gifsRoutes from './routes/gifs.js';
 import voiceRoutes from './routes/voice.js';
 import adventRoutes from './routes/advent.js';
 import treeRoutes from './routes/tree.js';
+import imagesRoutes from './routes/images.js';
 import homeRoutes from './routes/home.js';
 
 const app = express();
@@ -95,6 +96,7 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/voice', voiceRoutes);
 app.use('/api/advent', adventRoutes);
 app.use('/api/tree', treeRoutes);
+app.use('/api/images', imagesRoutes);
 app.use('/api/home', homeRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/build', buildRoutes);

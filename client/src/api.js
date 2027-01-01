@@ -53,6 +53,8 @@ export const api = {
   // The Advent room: { action, ... } → passed through to Knox-bot.
   advent: (action, data = {}) =>
     request('/api/advent', { method: 'POST', body: JSON.stringify({ action, ...data }) }),
+  pictures: (action, data = {}) =>
+    request('/api/images', { method: 'POST', body: JSON.stringify({ action, ...data }) }),
   tree: (action, data = {}) =>
     request('/api/tree', { method: 'POST', body: JSON.stringify({ action, ...data }) }),
   home: (action, data = {}) =>
