@@ -44,7 +44,7 @@ export default function ReferencePhotos() {
     load();
   }
 
-  const refs = (state && state.refs) || [];
+  const refs = state && Array.isArray(state.refs) ? state.refs : [];
   return (
     <section className="ref-photos">
       <button type="button" className="ref-photos-toggle" onClick={() => setOpen(!open)}>
