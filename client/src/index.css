@@ -1234,3 +1234,14 @@ body {
 }
 @keyframes house-knox-breathe { 0%, 100% { transform: scale(0.9); opacity: 0.85; } 50% { transform: scale(1.12); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .house-knox-flame { animation: none; } }
+
+/* Reference photos (Images room) */
+.ref-photos { margin: 1rem 0 0.5rem; background: var(--surface); border-radius: 0.9rem; padding: 0.75rem 1rem; }
+.ref-photos-toggle { background: none; border: none; color: var(--text); font-size: 0.95rem; padding: 0; cursor: pointer; text-align: left; width: 100%; }
+.ref-photos-count { opacity: 0.65; font-size: 0.85rem; }
+.ref-photos-body { margin-top: 0.6rem; }
+.ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.5rem; margin: 0.6rem 0; }
+.ref-card { position: relative; margin: 0; }
+.ref-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0.6rem; display: block; }
+.ref-card figcaption { font-size: 0.75rem; opacity: 0.75; margin-top: 0.2rem; }
+.ref-card button { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 50%; width: 24px; height: 24px; font-size: 0.75rem; cursor: pointer; }

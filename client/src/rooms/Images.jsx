@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import ReplyBox from '../components/ReplyBox.jsx';
+import ReferencePhotos from '../components/ReferencePhotos.jsx';
 
 export default function Images() {
   const [entries, setEntries] = useState([]);
@@ -74,6 +75,8 @@ export default function Images() {
     <div className="room">
       <h1>Images</h1>
       <p className="room-subtitle">Photos and Knox-made pictures, together in one place.</p>
+
+      <ReferencePhotos />
 
       <form className="upload-form" onSubmit={handleUpload}>
         <input
